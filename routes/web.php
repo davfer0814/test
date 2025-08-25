@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\ControllerArticle;
+use App\Http\Controllers\ControllerHome;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +16,5 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/inicio', [ControllerHome::class, 'index']);
+Route::get('/articles/{$titulo}', [ControllerArticle::class, 'show']);
