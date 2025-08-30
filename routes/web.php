@@ -3,6 +3,7 @@
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ControllerArticle;
 use App\Http\Controllers\ControllerHome;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,5 +17,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/inicio', [ControllerHome::class, 'index']);
-Route::get('/articles/{$titulo}', [ControllerArticle::class, 'show']);
+Route::get('/', [ControllerHome::class, 'index']);
+Route::get('/posts', [PostController::class, 'index']);
+Route::get('/posts/create', [PostController::class, 'create']);
+Route::get('/posts/{post}/', [PostController::class, 'show']);
+
+
+Route::get('/articulos/{id}', [ControllerArticle::class, 'show']);
